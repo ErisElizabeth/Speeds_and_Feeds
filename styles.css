@@ -1,0 +1,241 @@
+/* ================================================================
+   Speeds and Feeds Calculator - Stylesheet
+   ----------------------------------------------------------------
+   Dark-mode aesthetic, Garamond typography, mobile-first layout.
+
+   Future-me: when expanding into a full Machinery's Handbook style
+   app, consider extracting these CSS variables into a theme file
+   and adding a light-mode toggle by overriding them.
+   ================================================================ */
+
+/* ---------------- CSS VARIABLES (THEME) ------------------------- */
+/* Centralized so the whole palette can be re-skinned in one place. */
+:root {
+    --bg-color:        #121212;   /* page background - near black */
+    --surface-color:   #1e1e1e;   /* cards / raised surfaces      */
+    --surface-border:  #2a2a2a;   /* subtle separation            */
+    --input-bg:        #181818;   /* slightly darker input wells  */
+    --text-color:      #e8e4d8;   /* warm off-white, pairs w/ serif */
+    --muted-color:     #9a9488;   /* labels, secondary text       */
+    --accent-color:    #c9a96a;   /* warm brass - feels machinist */
+    --accent-hover:    #d9bb7a;
+    --result-color:    #f4ecd8;   /* outputs slightly brighter    */
+
+    --radius:          8px;
+    --gap:             1rem;
+    --max-width:       480px;     /* card max width on desktop    */
+}
+
+/* ---------------- RESET / BASE ---------------------------------- */
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    /* Garamond stack: EB Garamond (web), then any local Garamond
+       installs, then a generic serif fallback. */
+    font-family: "EB Garamond", "Garamond", "Adobe Garamond Pro",
+                 Garamond, "Times New Roman", serif;
+    font-size: 18px;
+    line-height: 1.4;
+    /* min-height so footer stays at bottom even with little content */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    /* Avoid horizontal scroll on small phones */
+    overflow-x: hidden;
+}
+
+/* ---------------- HEADER ---------------------------------------- */
+.site-header {
+    text-align: center;
+    padding: 1.5rem 1rem 1rem;
+    border-bottom: 1px solid var(--surface-border);
+}
+
+.brand-name {
+    margin: 0;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--muted-color);
+    letter-spacing: 0.05em;
+}
+
+.brand-title {
+    margin: 0.25rem 0 0;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--accent-color);
+    letter-spacing: 0.02em;
+}
+
+/* ---------------- MAIN / CALC CARD ------------------------------ */
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 1.5rem 1rem;
+}
+
+.calc-card {
+    width: 100%;
+    max-width: var(--max-width);
+    background-color: var(--surface-color);
+    border: 1px solid var(--surface-border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+}
+
+/* ---------------- INPUT FIELDS ---------------------------------- */
+/* Each .field is a vertical stack: label on top, input below.
+   This stacking pattern works equally well on phone and desktop. */
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.field label {
+    font-size: 1rem;
+    color: var(--muted-color);
+    letter-spacing: 0.03em;
+}
+
+.field input {
+    /* Inherit the serif font so inputs match the page aesthetic. */
+    font-family: inherit;
+    font-size: 1.1rem;
+    color: var(--text-color);
+    background-color: var(--input-bg);
+    border: 1px solid var(--surface-border);
+    border-radius: var(--radius);
+    padding: 0.65rem 0.75rem;
+    width: 100%;
+    /* Remove iOS default styling */
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.field input:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    /* Soft glow on focus, easier to see on mobile */
+    box-shadow: 0 0 0 2px rgba(201, 169, 106, 0.25);
+}
+
+/* Hide the up/down spinner arrows on number inputs - they clash
+   with the serif aesthetic and are awkward on mobile anyway. */
+.field input[type="number"]::-webkit-outer-spin-button,
+.field input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+.field input[type="number"] {
+    -moz-appearance: textfield;
+}
+
+/* ---------------- CALCULATE BUTTON ------------------------------ */
+.calc-button {
+    font-family: inherit;
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--bg-color);          /* dark text on brass button */
+    background-color: var(--accent-color);
+    border: none;
+    border-radius: var(--radius);
+    padding: 0.85rem 1rem;
+    margin-top: 0.5rem;
+    cursor: pointer;
+    /* Larger tap target on mobile */
+    min-height: 48px;
+    transition: background-color 0.15s ease;
+}
+
+.calc-button:hover,
+.calc-button:focus {
+    background-color: var(--accent-hover);
+    outline: none;
+}
+
+.calc-button:active {
+    transform: translateY(1px);
+}
+
+/* ---------------- RESULTS --------------------------------------- */
+.results {
+    margin-top: 0.5rem;
+    border-top: 1px solid var(--surface-border);
+    padding-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* A result-block stacks the value row and its formula caption. */
+.result-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+}
+
+/* Small reference caption shown under each result.
+   Italic + muted color keeps it from competing with the value. */
+.formula {
+    margin: 0;
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--muted-color);
+    letter-spacing: 0.02em;
+}
+
+.result-label {
+    font-size: 1rem;
+    color: var(--muted-color);
+    letter-spacing: 0.03em;
+}
+
+.result-value {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--result-color);
+    /* Tabular-style numerals keep results aligned across rows */
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------------- FOOTER ---------------------------------------- */
+.site-footer {
+    padding: 1rem;
+}
+
+/* ---------------- RESPONSIVE TWEAKS ----------------------------- */
+/* On very small phones, tighten things up a bit. */
+@media (max-width: 360px) {
+    body { font-size: 16px; }
+    .brand-title { font-size: 1.6rem; }
+    .calc-card { padding: 1.1rem; }
+}
+
+/* On wider screens, give the title a little more breathing room. */
+@media (min-width: 768px) {
+    .site-header { padding: 2.5rem 1rem 1.5rem; }
+    .brand-title { font-size: 2.5rem; }
+}

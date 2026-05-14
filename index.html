@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<!--
+    Speeds and Feeds Calculator
+    ---------------------------
+    Baseline version for Eris Elizabeth.
+    This is the foundation for a future "mobile Machinery's Handbook"
+    style toolkit, so the structure is intentionally simple and
+    well-labeled to make future expansion (more calculators, material
+    lookup tables, unit toggles, etc.) straightforward.
+
+    Structure notes for future-me:
+    - <header>  : branding / title area. Add nav / menu later.
+    - <main>    : holds the currently-active calculator card.
+                  Future versions can swap in different calculator
+                  modules here, or stack multiple cards.
+    - <footer>  : reserved for credits / version info later.
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <!-- viewport meta tag is critical for mobile-friendliness -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Speeds and Feeds - Eris Elizabeth</title>
+
+    <!-- Google Fonts: EB Garamond is the open-source Garamond
+         that renders consistently across mobile + desktop.
+         Falls back to local Garamond / serif in CSS. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+    <!-- ============================================================
+         HEADER
+         Branding block. "Eris Elizabeth" sits above the tool title.
+         ============================================================ -->
+    <header class="site-header">
+        <p class="brand-name">Eris Elizabeth</p>
+        <h1 class="brand-title">Speeds and Feeds</h1>
+    </header>
+
+    <!-- ============================================================
+         MAIN
+         Holds the calculator card. When more tools are added later,
+         each tool can live in its own <section class="calc-card">
+         block, or be toggled in/out via JS.
+         ============================================================ -->
+    <main>
+        <section class="calc-card" id="speedsFeedsCard">
+
+            <!-- INPUT FIELDS
+                 Each input is wrapped in a .field group so the label
+                 and input stay together on small screens.
+                 inputmode="decimal" gives mobile users the numeric
+                 keypad without forcing integer-only entry.
+                 step="any" allows decimal values. -->
+
+            <div class="field">
+                <label for="sfm">SFM</label>
+                <input
+                    type="number"
+                    id="sfm"
+                    name="sfm"
+                    inputmode="decimal"
+                    step="any"
+                    autocomplete="off" />
+            </div>
+
+            <div class="field">
+                <label for="chipLoad">Chip Load</label>
+                <input
+                    type="number"
+                    id="chipLoad"
+                    name="chipLoad"
+                    inputmode="decimal"
+                    step="any"
+                    autocomplete="off" />
+            </div>
+
+            <div class="field">
+                <label for="flutes">Number of Flutes</label>
+                <!-- Flutes are whole numbers, but leave step="any" for
+                     now so the input is forgiving. Tighten later. -->
+                <input
+                    type="number"
+                    id="flutes"
+                    name="flutes"
+                    inputmode="numeric"
+                    step="1"
+                    min="1"
+                    autocomplete="off" />
+            </div>
+
+            <div class="field">
+                <label for="diameter">Diameter</label>
+                <input
+                    type="number"
+                    id="diameter"
+                    name="diameter"
+                    inputmode="decimal"
+                    step="any"
+                    autocomplete="off" />
+            </div>
+
+            <!-- CALCULATE BUTTON
+                 Single action button. Future versions can add a
+                 "Reset" or "Save Preset" button next to it. -->
+            <button type="button" id="calculateBtn" class="calc-button">
+                Calculate
+            </button>
+
+            <!-- OUTPUT FIELDS
+                 Outputs are read-only displays, not inputs. Using
+                 <output> is semantically correct for calculated
+                 values and is accessible to screen readers. -->
+            <div class="results">
+                <!-- Each result block shows: label + value on the
+                     top row, and a small muted formula caption
+                     underneath. The formulas are decorative/
+                     reference only; the math lives in script.js. -->
+                <div class="result-block">
+                    <div class="result-row">
+                        <span class="result-label">RPM</span>
+                        <output id="rpmOutput" class="result-value">--</output>
+                    </div>
+                    <p class="formula">RPM = (SFM &times; 3.82) &divide; Diameter</p>
+                </div>
+
+                <div class="result-block">
+                    <div class="result-row">
+                        <span class="result-label">Feed Rate</span>
+                        <output id="feedRateOutput" class="result-value">--</output>
+                    </div>
+                    <p class="formula">Feed Rate = RPM &times; Flutes &times; Chip Load</p>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- ============================================================
+         FOOTER
+         Empty for now. Placeholder for future version / credits.
+         ============================================================ -->
+    <footer class="site-footer"></footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
